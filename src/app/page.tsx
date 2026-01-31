@@ -1,19 +1,31 @@
 import { FadeIn } from "@/components/FadeIn";
+import Image from "next/image";
 
 export default function Home() {
   return (
     <div className="max-w-5xl mx-auto px-6 space-y-32 py-20">
       {/* Hero Section */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-start">
+      <section className="min-h-[70vh] flex flex-col justify-center items-start relative">
+        <div className="absolute top-0 right-0 w-full md:w-2/3 h-full -z-10 opacity-60 dark:opacity-40 overflow-hidden rounded-3xl">
+          <Image
+            src="/hero.png"
+            alt="Antique Science Instruments"
+            fill
+            className="object-cover transition-transform duration-700 hover:scale-105"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--background)] via-[var(--background)]/80 to-transparent" />
+        </div>
+
         <FadeIn>
-          <span className="text-primary font-medium tracking-widest uppercase text-sm mb-4 block">Welcome to my portfolio</span>
-          <h2 className="text-6xl md:text-8xl font-bold tracking-tight mb-8 leading-[1.1]">
-            Hello, I am <br />
-            <span className="text-neutral-400 dark:text-neutral-600">山田 太郎.</span>
-          </h2>
-          <p className="text-xl md:text-2xl text-neutral-500 max-w-2xl leading-relaxed">
-            教育を通じて未来を創る情熱を持った教師です。
-            日々の学びと、新しい発見を大切にしています。
+          <span className="text-primary font-medium tracking-widest uppercase text-sm mb-6 block">Science Teacher & Antique Collector</span>
+          <h1 className="text-6xl md:text-9xl font-bold tracking-tight mb-8 leading-[1]">
+            後 明均 <br />
+            <span className="text-neutral-400/50 dark:text-neutral-600/50 italic font-serif">Akihito Ushiro</span>
+          </h1>
+          <p className="text-xl md:text-2xl text-neutral-500 max-w-xl leading-relaxed font-light">
+            理科という窓を通して、世界の美しさを伝える。
+            古い道具に刻まれた時間に、新しい発見を見出す。
           </p>
         </FadeIn>
       </section>
@@ -21,24 +33,33 @@ export default function Home() {
       {/* Profile Section */}
       <section id="about" className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
         <FadeIn delay={200}>
-          <div className="aspect-[4/5] bg-neutral-100 dark:bg-neutral-900 rounded-3xl overflow-hidden relative group">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute inset-0 flex items-center justify-center text-neutral-300 dark:text-neutral-700 text-lg italic">
-              [ Portrait Image ]
+          <div className="aspect-[4/5] bg-neutral-100 dark:bg-neutral-900 rounded-3xl overflow-hidden relative group border border-border">
+            <Image
+              src="/hero.png" // Using the same image for now as a placeholder for portrait or just theme
+              alt="Profile backdrop"
+              fill
+              className="object-cover grayscale sepia-[0.3] group-hover:grayscale-0 group-hover:sepia-0 transition-all duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
+            <div className="absolute bottom-8 left-8">
+              <p className="text-white text-3xl font-bold">AKIHITO USHIRO</p>
+              <p className="text-white/80">Teacher of Science</p>
             </div>
           </div>
         </FadeIn>
         <div className="space-y-8">
           <FadeIn delay={400}>
-            <h3 className="text-3xl font-bold mb-4">Profile</h3>
+            <h3 className="text-3xl font-bold mb-4 font-serif italic text-primary">Philosophy</h3>
             <div className="space-y-6">
               <div>
-                <h4 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-1">職業</h4>
-                <p className="text-xl">教師 (Teacher)</p>
+                <h4 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-2">職業：理科教師</h4>
+                <p className="text-xl leading-relaxed">
+                  科学的な思考を育むだけでなく、自然や現象に対する「驚き」と「敬意」を大切にする教育を実践しています。
+                </p>
               </div>
-              <p className="text-neutral-500 leading-relaxed">
-                一人ひとりの生徒の可能性を最大限に引き出すことをモットーに、日々教壇に立っています。
-                知識を伝えるだけでなく、自ら考える力を養う教育を追求しています。
+              <p className="text-neutral-500 leading-relaxed font-light">
+                教科書の中の知識を超えて、実際に触れ、観察し、疑問を持つこと。
+                そのプロセスこそが、一生モノの学びになると信じています。
               </p>
             </div>
           </FadeIn>
@@ -48,50 +69,62 @@ export default function Home() {
       {/* Hobbies Section */}
       <section id="hobbies" className="space-y-12">
         <FadeIn>
-          <h3 className="text-3xl font-bold">Hobbies</h3>
+          <div className="flex items-end gap-6 mb-12">
+            <h3 className="text-5xl font-bold">Hobbies</h3>
+            <span className="text-primary font-serif italic text-xl mb-1">Passions & Interests</span>
+          </div>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <FadeIn delay={200}>
-            <div className="p-8 bg-neutral-50 dark:bg-neutral-900 rounded-3xl border border-neutral-100 dark:border-neutral-800 hover:border-primary/30 transition-colors group">
-              <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
+            <div className="p-10 bg-card rounded-3xl border border-border hover:border-primary/50 transition-all duration-500 group relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 text-6xl font-serif text-neutral-100 dark:text-neutral-800/20 -z-0 pointer-events-none group-hover:scale-110 transition-transform">古</div>
+              <div className="relative z-10">
+                <div className="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500">
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h4 className="text-2xl font-bold mb-4">古物収集 (Antiques)</h4>
+                <p className="text-neutral-500 leading-relaxed font-light">
+                  長い年月を経て今に残る、古道具や古い科学機器を収集しています。
+                  傷やサビの一つ一つに刻まれた「物語」と「美」に惹かれます。
+                </p>
               </div>
-              <h4 className="text-2xl font-bold mb-3">読書 (Reading)</h4>
-              <p className="text-neutral-500 leading-relaxed">
-                歴史、哲学、サイエンスまで幅広く手に取ります。本を通じて違う時間や場所を旅することが大好きです。
-              </p>
             </div>
           </FadeIn>
           <FadeIn delay={400}>
-            <div className="p-8 bg-neutral-50 dark:bg-neutral-900 rounded-3xl border border-neutral-100 dark:border-neutral-800 hover:border-primary/30 transition-colors group">
-              <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 012.5 2.5V14a2 2 0 002 2h.145m-1.545 4.91A9 9 0 0020.855 11H18a2 2 0 00-2 2v3a2 2 0 01-2 2h-3l-1 1" />
-                </svg>
+            <div className="p-10 bg-card rounded-3xl border border-border hover:border-primary/50 transition-all duration-500 group relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 text-6xl font-serif text-neutral-100 dark:text-neutral-800/20 -z-0 pointer-events-none group-hover:scale-110 transition-transform">理</div>
+              <div className="relative z-10">
+                <div className="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500">
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                  </svg>
+                </div>
+                <h4 className="text-2xl font-bold mb-4">自然科学の探究 (Science)</h4>
+                <p className="text-neutral-500 leading-relaxed font-light">
+                  休日は野山に出かけ、地質や植物の観察、天体観測などを楽しんでいます。
+                  世界の仕組みを知ることは、最高の贅沢だと考えています。
+                </p>
               </div>
-              <h4 className="text-2xl font-bold mb-3">旅行 (Traveling)</h4>
-              <p className="text-neutral-500 leading-relaxed">
-                長期休暇には国内外を問わず旅に出ます。その土地の空気感や教育環境に触れることで、感性を刺激しています。
-              </p>
             </div>
           </FadeIn>
         </div>
       </section>
 
       {/* Contact CTA */}
-      <section className="py-20 text-center">
+      <section className="py-32 text-center rounded-[3rem] bg-secondary/50 border border-border">
         <FadeIn>
-          <h3 className="text-4xl font-bold mb-8">Get in Touch</h3>
-          <p className="text-neutral-500 mb-10 max-w-lg mx-auto">
-            お仕事のご依頼やお問い合わせは、こちらのメールアドレスまでお気軽にご連絡ください。
+          <h3 className="text-5xl font-bold mb-8 font-serif italic text-primary">Get in Touch</h3>
+          <p className="text-neutral-500 mb-12 max-w-lg mx-auto text-lg font-light">
+            授業、ワークショップ、または古い道具のお話など、<br />
+            何かありましたらお気軽にご連絡ください。
           </p>
           <a
-            href="mailto:contact@example.com"
-            className="inline-block px-10 py-4 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-full font-semibold hover:scale-105 transition-transform"
+            href="mailto:contact@ushiro-akihito.jp"
+            className="inline-block px-12 py-5 bg-primary text-primary-foreground rounded-full font-semibold hover:scale-105 hover:shadow-2xl transition-all duration-300"
           >
-            Say Hello
+            Send Message
           </a>
         </FadeIn>
       </section>

@@ -16,7 +16,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     return (
         <>
             <div
-                className={`fixed inset-0 bg-neutral-900 dark:bg-neutral-100 z-[100] transition-transform duration-500 origin-top pointer-events-none ${isLoaded ? "scale-y-0" : "scale-y-100"
+                className={`fixed inset-0 bg-[var(--primary)] z-[100] transition-transform duration-700 origin-top pointer-events-none ${isLoaded ? "scale-y-0" : "scale-y-100"
                     }`}
                 style={{ transitionTimingFunction: "cubic-bezier(0.87, 0, 0.13, 1)" }}
             />
