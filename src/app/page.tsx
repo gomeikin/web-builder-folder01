@@ -5,60 +5,63 @@ export default function Home() {
   return (
     <div className="max-w-5xl mx-auto px-6 space-y-32 py-20">
       {/* Hero Section */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-start relative">
-        <div className="absolute top-0 right-0 w-full md:w-2/3 h-full -z-10 opacity-60 dark:opacity-40 overflow-hidden rounded-3xl">
+      <section className="min-h-[80vh] flex flex-col justify-center items-start relative">
+        <div className="absolute top-0 right-0 w-full md:w-3/4 h-full -z-10 opacity-70 dark:opacity-40 overflow-hidden rounded-[3rem]">
           <Image
             src="/hero.png"
             alt="Antique Science Instruments"
             fill
-            className="object-cover transition-transform duration-700 hover:scale-105"
+            className="object-cover transition-transform duration-1000 hover:scale-105"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[var(--background)] via-[var(--background)]/80 to-transparent" />
         </div>
 
         <FadeIn>
-          <span className="text-primary font-medium tracking-widest uppercase text-sm mb-6 block">Science Teacher & Antique Collector</span>
-          <h1 className="text-6xl md:text-9xl font-bold tracking-tight mb-8 leading-[1]">
-            後 明均 <br />
-            <span className="text-neutral-400/50 dark:text-neutral-600/50 italic font-serif">Akihito Ushiro</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-neutral-500 max-w-xl leading-relaxed font-light">
-            理科という窓を通して、世界の美しさを伝える。
-            古い道具に刻まれた時間に、新しい発見を見出す。
-          </p>
+          <div className="space-y-6">
+            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-2 block border-l-2 border-primary pl-4">Science Teacher & Antique Collector</span>
+            <h1 className="text-7xl md:text-[10rem] font-bold tracking-tighter mb-8 leading-[0.9] text-[var(--foreground)]">
+              後 明均 <br />
+              <span className="text-[var(--muted)]/40 italic font-serif font-light md:text-[8rem]">Akihito Ushiro</span>
+            </h1>
+            <p className="text-xl md:text-3xl text-[var(--foreground)] max-w-2xl leading-relaxed font-medium">
+              理科という窓を通して、世界の美しさを伝える。
+              古い道具に刻まれた時間に、新しい発見を見出す。
+            </p>
+          </div>
         </FadeIn>
       </section>
 
       {/* Profile Section */}
-      <section id="about" className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <section id="about" className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center px-4">
         <FadeIn delay={200}>
-          <div className="aspect-[4/5] bg-neutral-100 dark:bg-neutral-900 rounded-3xl overflow-hidden relative group border border-border">
+          <div className="aspect-[4/5] bg-neutral-100 dark:bg-neutral-900 rounded-[2.5rem] overflow-hidden relative group border border-[var(--border)] shadow-2xl">
             <Image
-              src="/hero.png" // Using the same image for now as a placeholder for portrait or just theme
+              src="/hero.png"
               alt="Profile backdrop"
               fill
-              className="object-cover grayscale sepia-[0.3] group-hover:grayscale-0 group-hover:sepia-0 transition-all duration-700"
+              className="object-cover transition-all duration-1000 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
-            <div className="absolute bottom-8 left-8">
-              <p className="text-white text-3xl font-bold">AKIHITO USHIRO</p>
-              <p className="text-white/80">Teacher of Science</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <div className="absolute bottom-10 left-10">
+              <p className="text-white text-4xl font-bold tracking-tight">後 明均</p>
+              <p className="text-white/80 font-serif italic text-lg">Teacher of Science</p>
             </div>
           </div>
         </FadeIn>
-        <div className="space-y-8">
+        <div className="space-y-12">
           <FadeIn delay={400}>
-            <h3 className="text-3xl font-bold mb-4 font-serif italic text-primary">Philosophy</h3>
-            <div className="space-y-6">
-              <div>
-                <h4 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-2">職業：理科教師</h4>
-                <p className="text-xl leading-relaxed">
-                  科学的な思考を育むだけでなく、自然や現象に対する「驚き」と「敬意」を大切にする教育を実践しています。
+            <div className="inline-block px-4 py-1 bg-secondary rounded-full text-xs font-bold text-primary tracking-widest uppercase mb-4">Inside the Laboratory</div>
+            <h3 className="text-5xl font-bold mb-6 font-serif italic text-[var(--primary)] leading-tight">Philosophy & <br />Perspective</h3>
+            <div className="space-y-8">
+              <div className="border-l-4 border-[var(--border)] pl-8 py-2">
+                <h4 className="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-3">職業：理科教師</h4>
+                <p className="text-2xl leading-relaxed font-semibold">
+                  科学的な思考を育むだけでなく、自然に対する「驚き」と「敬意」を大切にする教育を実践しています。
                 </p>
               </div>
-              <p className="text-neutral-500 leading-relaxed font-light">
-                教科書の中の知識を超えて、実際に触れ、観察し、疑問を持つこと。
+              <p className="text-[var(--muted)] text-xl leading-relaxed font-light">
+                教科書の中の知識を超えて、実際に触れ、観察し、疑問を持つこと。<br />
                 そのプロセスこそが、一生モノの学びになると信じています。
               </p>
             </div>
